@@ -1,23 +1,67 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { HeroCarousel } from "@/components/hero-carousel";
+import {
+  ContactSection,
+  CoverageSection,
+  EmergencySection,
+  FaqSection,
+  HowItWorks,
+  SiteFooter,
+  TrustStrip,
+} from "@/components/home-sections";
+import { MobileContactBar } from "@/components/mobile-contact-bar";
+import { ServiceCatalog } from "@/components/service-catalog";
+
+const description =
+  "Reparación de electrodomésticos y mantenimiento del hogar en Barcelona y área metropolitana. Horario de 8:00 a 20:00 y urgencias 24 horas.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "ReparaDeTodo | Reparación de electrodomésticos en Barcelona" },
+      { name: "description", content: description },
+      { property: "og:title", content: "ReparaDeTodo | Reparaciones en Barcelona" },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "HomeAndConstructionBusiness",
+          name: "ReparaDeTodo",
+          description,
+          areaServed: ["Barcelona", "Área metropolitana de Barcelona"],
+          serviceType: [
+            "Reparación de electrodomésticos",
+            "Reparaciones del hogar",
+            "Mantenimiento del hogar",
+          ],
+        }),
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <main>
+        <HeroCarousel />
+        <TrustStrip />
+        <ServiceCatalog />
+        <HowItWorks />
+        <EmergencySection />
+        <CoverageSection />
+        <FaqSection />
+        <ContactSection />
+      </main>
+      <SiteFooter />
+      <MobileContactBar />
+    </>
   );
 }
