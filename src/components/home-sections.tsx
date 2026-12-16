@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -7,11 +6,14 @@ import {
   ClipboardCheck,
   Clock3,
   House,
+  KeyRound,
   MapPin,
+  MessageCircle,
   MessageSquareText,
   PhoneCall,
   ShieldCheck,
   Siren,
+  UserCheck,
   Wrench,
 } from "lucide-react";
 
@@ -20,6 +22,10 @@ import { ContactButtons } from "./contact-buttons";
 import { useRepairRequest } from "./repair-request-provider";
 
 const faqs = [
+  {
+    question: "¿Qué garantía tiene la reparación?",
+    answer: "Garantía de 3 meses en la reparación. Si vuelve a fallar lo mismo, el técnico vuelve sin coste. La garantía cubre los trabajos registrados en la web.",
+  },
   {
     question: "¿Trabajáis en todo Barcelona?",
     answer: "Sí, atendemos Barcelona ciudad y su área metropolitana. Al enviar la solicitud, indícanos la dirección para poder organizar la visita.",
@@ -45,15 +51,16 @@ const faqs = [
 export function TrustStrip() {
   return (
     <section className="border-b border-border bg-card" aria-label="Información de atención">
-      <div className="mx-auto grid max-w-[1440px] sm:grid-cols-3 sm:px-8 lg:px-12">
+      <div className="mx-auto grid max-w-[1440px] sm:grid-cols-2 sm:px-8 xl:grid-cols-4 lg:px-12">
         {[
           { icon: House, title: "En tu domicilio", text: "Barcelona y área metropolitana" },
           { icon: Clock3, title: "De 8:00 a 20:00", text: "Horario general de atención" },
           { icon: Siren, title: "Urgencias 24 horas", text: "Cuando no puede esperar" },
+          { icon: ShieldCheck, title: "Reparación garantizada", text: "Garantía de 3 meses en la reparación. Si vuelve a fallar lo mismo, el técnico vuelve sin coste." },
         ].map((item) => (
-          <div key={item.title} className="flex items-center gap-4 border-b border-border px-5 py-6 last:border-b-0 sm:border-r sm:border-b-0 sm:px-6 sm:last:border-r-0">
+          <div key={item.title} className="flex items-center gap-4 border-b border-border px-5 py-6 last:border-b-0 sm:border-r sm:px-6 xl:border-b-0 xl:last:border-r-0">
             <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary-soft text-primary"><item.icon className="size-5" /></span>
-            <div><h2 className="font-extrabold">{item.title}</h2><p className="mt-1 text-sm text-muted-foreground">{item.text}</p></div>
+            <div><h2 className="font-extrabold">{item.title}</h2><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p></div>
           </div>
         ))}
       </div>
@@ -86,6 +93,48 @@ export function HowItWorks() {
               <p className="relative mt-4 max-w-sm text-lg leading-relaxed text-muted-foreground">{step.text}</p>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TechnicianTrustSection() {
+  const points = [
+    { icon: UserCheck, text: "Nombre y especialidad del técnico antes de la visita" },
+    { icon: KeyRound, text: "Un código de servicio que solo tú conoces: el técnico te lo pide al llegar" },
+    { icon: MessageCircle, text: "Al terminar te preguntamos por WhatsApp: ¿quedó resuelto? Tu respuesta cierra el trabajo." },
+  ];
+
+  return (
+    <section id="confianza" className="bg-card py-20 sm:py-28">
+      <div className="mx-auto grid max-w-[1340px] gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-12">
+        <div>
+          <p className="section-eyebrow">Confianza desde el primer mensaje</p>
+          <h2 className="mt-5 max-w-3xl font-display text-6xl leading-[0.9] tracking-tight text-balance sm:text-8xl">Sabrás quién viene antes de abrir la puerta</h2>
+          <div className="mt-9 space-y-5">
+            {points.map((point) => (
+              <div key={point.text} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4">
+                <span className="grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary"><point.icon className="size-6" /></span>
+                <p className="pt-1 text-lg leading-relaxed font-semibold sm:text-xl">{point.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-9 rounded-3xl border border-primary/20 bg-primary-soft p-5 sm:p-6">
+            <p className="flex items-start gap-3 text-lg leading-relaxed font-bold"><ShieldCheck className="mt-1 size-6 shrink-0 text-primary" />Garantía de 3 meses en la reparación. Si vuelve a fallar lo mismo, el técnico vuelve sin coste.</p>
+          </div>
+        </div>
+
+        <div className="rounded-[2rem] bg-espresso p-5 shadow-[var(--shadow-soft)] sm:p-8">
+          <div className="mb-5 flex items-center justify-between gap-4 text-primary-foreground">
+            <span className="flex items-center gap-2 text-sm font-extrabold"><MessageCircle className="size-5 text-whatsapp" /> WhatsApp</span>
+            <span className="rounded-full border border-primary-foreground/20 px-3 py-1 text-xs font-extrabold tracking-wider uppercase">Ejemplo</span>
+          </div>
+          <div className="rounded-3xl rounded-tl-md bg-whatsapp p-5 text-whatsapp-foreground sm:p-6">
+            <p className="text-xl leading-relaxed font-semibold">Hola, María. Soy de ReparaDeTodo. Te atiende Carlos M., técnico de neveras. Llega hoy entre las 17:00 y las 18:00. Tu código de servicio es 4821.</p>
+            <p className="mt-4 text-right text-xs font-bold text-whatsapp-foreground/75">Mensaje de identificación</p>
+          </div>
+          <p className="mt-5 text-sm leading-relaxed text-primary-foreground/60">Así sabrás quién te atiende y podrás comprobar su código al abrir la puerta.</p>
         </div>
       </div>
     </section>
@@ -180,12 +229,11 @@ export function ContactSection() {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-espresso pt-14 pb-32 text-primary-foreground md:pb-10">
+    <footer className="bg-espresso pt-14 pb-36 text-primary-foreground md:pb-10">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-10 border-b border-primary-foreground/15 pb-10 md:grid-cols-3 md:items-start">
-          <div><Brand light /><p className="mt-5 max-w-xs text-sm leading-relaxed text-primary-foreground/60">Reparación de electrodomésticos y mantenimiento del hogar en Barcelona.</p></div>
-          <div><p className="text-xs font-extrabold tracking-[0.18em] text-primary uppercase">Contacto</p><p className="mt-4 text-sm leading-relaxed text-primary-foreground/70">Teléfono y WhatsApp pendientes de añadir.<br />Horario: 8:00–20:00.<br />Urgencias: 24 horas.</p></div>
-          <div className="md:text-right"><p className="text-xs font-extrabold tracking-[0.18em] text-primary uppercase">Acceso</p><Link to="/admin" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary-foreground/70 underline decoration-primary-foreground/30 underline-offset-4 hover:text-primary-foreground">Panel de demostración <ArrowUpRight className="size-4" /></Link></div>
+        <div className="grid gap-10 border-b border-primary-foreground/15 pb-10 md:grid-cols-2 md:items-start">
+          <div><Brand light linked={false} footer /><p className="mt-5 max-w-sm text-sm leading-relaxed text-primary-foreground/60">Reparación de electrodomésticos y mantenimiento del hogar en Barcelona.</p></div>
+          <div className="md:text-right"><p className="text-xs font-extrabold tracking-[0.18em] text-primary uppercase">Contacto</p><p className="mt-4 text-sm leading-relaxed text-primary-foreground/70">Teléfono y WhatsApp pendientes de añadir.<br />Horario: 8:00–20:00.<br />Urgencias: 24 horas.</p></div>
         </div>
         <div className="flex flex-col gap-3 pt-7 text-xs text-primary-foreground/50 sm:flex-row sm:items-center sm:justify-between"><p>© ReparaDeTodo.com · Barcelona</p><p className="font-semibold tracking-wide">Made by Astrum Shielda</p></div>
       </div>

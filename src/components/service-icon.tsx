@@ -2,7 +2,6 @@ import type { LucideIcon } from "lucide-react";
 import {
   AirVent,
   Anvil,
-  Blinds,
   CookingPot,
   DoorOpen,
   Drill,
@@ -54,4 +53,3 @@ export function ServiceIcon({ name, className = "size-6" }: ServiceIconProps) {
   return <Icon className={className} strokeWidth={1.8} aria-hidden="true" />;
 }
 
-export { Blinds };

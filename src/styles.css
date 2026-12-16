@@ -44,6 +44,8 @@
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-whatsapp-strong: var(--whatsapp-strong);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-orange: var(--brand-orange);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -94,6 +96,8 @@
   --whatsapp: oklch(0.68 0.16 150);
   --whatsapp-foreground: oklch(0.99 0 0);
   --whatsapp-strong: oklch(0.56 0.14 150);
+  --brand-navy: oklch(0.21 0.08 263);
+  --brand-orange: oklch(0.68 0.21 45);
   --border: oklch(0.86 0.025 73);
   --input: oklch(0.81 0.027 70);
   --ring: oklch(0.575 0.17 37);

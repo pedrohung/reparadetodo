@@ -16,6 +16,7 @@ const slides = [
     eyebrow: "Reparación de lavadoras",
     title: "Cuando se para,\nnos movemos.",
     description: "Diagnóstico claro y reparación de electrodomésticos en tu domicilio.",
+    serviceId: "lavadoras",
   },
   {
     image: fridgeImage.url,
@@ -23,6 +24,7 @@ const slides = [
     eyebrow: "Reparación de neveras",
     title: "Que el frío\nno se pierda.",
     description: "Neveras y frigoríficos que no enfrían, pierden agua o hacen ruido.",
+    serviceId: "neveras",
   },
   {
     image: electricImage.url,
@@ -30,6 +32,7 @@ const slides = [
     eyebrow: "Instalación eléctrica",
     title: "Tu casa,\nbien conectada.",
     description: "Averías, enchufes, iluminación y nuevas instalaciones eléctricas.",
+    serviceId: "electricidad",
   },
   {
     image: plumbingImage.url,
@@ -37,6 +40,7 @@ const slides = [
     eyebrow: "Fontanería",
     title: "El agua,\nsolo donde toca.",
     description: "Fugas, atascos, grifos y pequeñas instalaciones sin dar rodeos.",
+    serviceId: "fontaneria",
   },
 ];
 
@@ -87,7 +91,7 @@ export function HeroCarousel() {
       <div className="absolute inset-0 -z-10 bg-[var(--gradient-hero)]" />
       <div className="absolute inset-0 -z-10 bg-[var(--gradient-hero-mobile)] md:hidden" />
 
-      <div className="mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-5 pt-44 pb-32 sm:px-8 sm:pb-28 lg:justify-center lg:px-12 lg:pt-36 lg:pb-36">
+      <div className="mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-5 pt-44 pb-56 sm:px-8 sm:pb-28 lg:justify-center lg:px-12 lg:pt-36 lg:pb-36">
         <div key={active} className="max-w-4xl animate-hero-copy">
           <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-primary" />
@@ -103,7 +107,8 @@ export function HeroCarousel() {
           </p>
           <button
             type="button"
-            onClick={() => openRequest()}
+            data-testid="hero-request-button"
+            onClick={() => openRequest(currentSlide.serviceId)}
             className="group mt-9 inline-flex min-h-[4.75rem] w-full items-center justify-between gap-6 rounded-2xl bg-primary px-6 text-left text-xl font-extrabold text-primary-foreground shadow-[var(--shadow-cta)] transition-all hover:bg-primary-strong sm:w-auto sm:min-w-[21rem] sm:px-8"
           >
             Pedir reparación
@@ -113,7 +118,7 @@ export function HeroCarousel() {
           </button>
         </div>
 
-        <div className="absolute right-5 bottom-8 left-5 flex items-end justify-between gap-4 sm:right-8 sm:left-8 lg:right-12 lg:left-12">
+        <div className="absolute right-5 bottom-28 left-5 flex items-end justify-between gap-4 sm:right-8 sm:left-8 md:bottom-8 lg:right-12 lg:left-12">
           <a
             href="#servicios"
             className="hidden items-center gap-3 text-xs font-bold tracking-[0.16em] text-primary-foreground/60 uppercase transition-colors hover:text-primary-foreground md:flex"

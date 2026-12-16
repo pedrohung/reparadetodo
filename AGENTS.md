@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ReparaDeTodo architecture
+
+- Keep `src/lib/services.ts` as the single catalog source: the catalog, guided request and hero preselection must use its ids and labels so they cannot drift apart.
+- `RepairRequestProvider` owns the global three-step request dialog; open it through `useRepairRequest` rather than adding local request forms.
+- Real submissions go only to the private `repair_requests` table through the server function and owner notification. `/admin` is intentionally an isolated demo and must never expose those real submissions without authentication.
+- Use the uploaded logo asset unchanged. The brand's navy and orange text colors are semantic tokens in `src/styles.css`; do not substitute the old wrench mark.
+- Keep customer phone and WhatsApp actions as pending notices until the business supplies its real number; demo admin phone numbers must never become live contact links.
+- Preserve the three-month guarantee wording and technician-identification copy as business requirements recorded in project memory.

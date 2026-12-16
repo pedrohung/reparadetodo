@@ -1,6 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
 import {
   ArrowLeft,
   ArrowRight,
@@ -87,6 +88,7 @@ export function RepairRequestProvider({ children }: { children: ReactNode }) {
   });
 
   function openRequest(nextServiceId?: string, nextProblem?: string) {
+    toast.dismiss();
     const nextService = nextServiceId ? getServiceById(nextServiceId) : undefined;
     setServiceId(nextService?.id ?? "");
     setProblem(nextProblem ?? "");
@@ -283,10 +285,15 @@ export function RepairRequestProvider({ children }: { children: ReactNode }) {
                           key={item}
                           type="button"
                           onClick={() => selectProblem(item)}
-                          className="flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-border bg-background p-4 text-left text-lg font-bold transition-colors hover:border-primary hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                          className={`flex min-h-16 items-center justify-between gap-4 rounded-2xl border p-4 text-left text-lg font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                            item === problem
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-border bg-background hover:border-primary hover:bg-primary-soft"
+                          }`}
+                          aria-pressed={item === problem}
                         >
                           {item}
-                          <ArrowRight className="size-5 shrink-0 text-primary" />
+                          <ArrowRight className={`size-5 shrink-0 ${item === problem ? "text-primary-foreground" : "text-primary"}`} />
                         </button>
                       ))}
                     </div>
